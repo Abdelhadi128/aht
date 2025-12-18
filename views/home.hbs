@@ -1,0 +1,45 @@
+<section class="hero">
+  <div class="container">
+    <h1>Welcome to HardStore</h1>
+    <p>Discover amazing products at unbeatable prices</p>
+    <a href="/shop" class="btn btn-primary" style="background: white; color: #667eea;">Shop Now</a>
+  </div>
+</section>
+
+<section class="products-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Featured Products</h2>
+      <p>Check out our latest and most popular items</p>
+    </div>
+
+    {{#if products.length}}
+      <div class="products-grid">
+        {{#each products}}
+          <a href="/product/{{this._id}}" class="product-card">
+            <img src="/images/{{this.image}}" alt="{{this.name}}" class="product-image">
+            <div class="product-info">
+              <div class="product-category">{{this.category.name}}</div>
+              <h3 class="product-name">{{this.name}}</h3>
+              <p class="product-description">{{truncate this.description 80}}</p>
+              <div class="product-footer">
+                <span class="product-price">{{formatPrice this.price}}</span>
+                <span class="product-stock">{{this.stock}} in stock</span>
+              </div>
+            </div>
+          </a>
+        {{/each}}
+      </div>
+      <div style="text-align: center;">
+        <a href="/shop" class="btn btn-primary">View All Products</a>
+      </div>
+    {{else}}
+      <div class="empty-state">
+        <h3>No Products Yet</h3>
+        <p>Add some products to get started!</p>
+        {{!-- <a href="/categories/seed" class="btn btn-primary">Seed Categories</a>
+        <a href="/products/seed" class="btn btn-secondary">Seed Products</a> --}}
+      </div>
+    {{/if}}
+  </div>
+</section>

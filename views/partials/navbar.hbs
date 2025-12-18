@@ -1,0 +1,27 @@
+<nav class="navbar">
+  <div class="container nav-container">
+    <a href="/" class="logo">
+      <img src="/images/logo.png" style="width: 60px; height: 60px;" alt="HardStore Logo" class="logo-image">
+        HardStore
+    </a>
+    
+    <ul class="nav-links">
+      <li><a href="/" class="{{#if (eq title 'Home')}}active{{/if}}">Home</a></li>
+      <li><a href="/shop" class="{{#if (eq title 'Shop')}}active{{/if}}">Shop</a></li>
+      <li><a href="/about" class="{{#if (eq title 'About Us')}}active{{/if}}">About</a></li>
+    </ul>
+
+    <div class="user-menu">
+      {{#if user}}
+        <div class="user-info">
+          <img src="{{user.image}}" alt="{{user.name}}" class="user-avatar">
+          <span>{{user.name}}</span>
+        </div>
+        <a href="/auth/logout" class="btn btn-outline">Logout</a>
+      {{else}}
+        <a href="/login" class="btn btn-outline">Login</a>
+        <a href="/register" class="btn btn-primary">Sign Up</a>
+      {{/if}}
+    </div>
+  </div>
+</nav>

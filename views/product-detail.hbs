@@ -1,0 +1,61 @@
+
+<section class="product-detail">
+  <div class="container">
+    <div class="product-detail-grid">
+      <div>
+        <img src="/images/{{product.image}}" alt="{{product.name}}" class="product-detail-image">
+      </div>
+      
+      <div class="product-detail-info">
+        <div class="product-category">{{product.category.name}}</div>
+        <h1>{{product.name}}</h1>
+        <div class="product-detail-price">{{formatPrice product.price}}</div>
+        <p class="product-detail-description">{{product.description}}</p>
+        
+        <div class="product-meta">
+          <div class="product-meta-item">
+            <span class="product-meta-label">Availability</span>
+            <span class="product-meta-value">{{product.stock}} in stock</span>
+          </div>
+          <div class="product-meta-item">
+            <span class="product-meta-label">Category</span>
+            <span class="product-meta-value">{{product.category.name}}</span>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 1rem;">
+          {{#if ../user}}
+            <button class="btn btn-primary" style="flex: 1;">Add to Cart</button>
+          {{else}}
+            <a href="/login" class="btn btn-primary" style="flex: 1;">Login to Purchase</a>
+          {{/if}}
+          <a href="/shop" class="btn btn-outline">Continue Shopping</a>
+        </div>
+      </div>
+    </div>
+
+    {{#if relatedProducts.length}}
+      <div class="section-header">
+        <h2>Related Products</h2>
+        <p>You might also like these</p>
+      </div>
+
+      <div class="products-grid">
+        {{#each relatedProducts}}
+          <a href="/product/{{this._id}}" class="product-card">
+            <img src="{{this.image}}" alt="{{this.name}}" class="product-image">
+            <div class="product-info">
+              <div class="product-category">{{this.category.name}}</div>
+              <h3 class="product-name">{{this.name}}</h3>
+              <p class="product-description">{{truncate this.description 80}}</p>
+              <div class="product-footer">
+                <span class="product-price">{{formatPrice this.price}}</span>
+                <span class="product-stock">{{this.stock}} in stock</span>
+              </div>
+            </div>
+          </a>
+        {{/each}}
+      </div>
+    {{/if}}
+  </div>
+</section>

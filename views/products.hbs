@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Component Store</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>Component Store</h1>
+
+            <!-- Search Form -->
+            <form class="search-form" action="/products-page" method="GET">
+                <div class="search-container">
+                    <input type="text" name="search" placeholder="Search products..." value="{{search}}" autocomplete="off">
+                    <select name="category">
+                        <option value="">All Categories</option>
+                        {{#each categories}}
+                        <option value="{{_id}}" {{#if (eq this._id ../selectedCategory)}}selected{{/if}}>{{name}}</option>
+                        {{/each}}
+                    </select>
+                    <button type="submit" class="search-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </button>
+                </div>
+            </form>
+
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/products-page">Products</a></li>
+                {{#if (eq role "admin")}}
+                <li><a href="/admin/products">Manage Products</a></li>
+                <li><a href="/admin/categories">Manage Categories</a></li>
+                <li><a href="/admin/orders">Orders</a></li>
+                {{/if}}
+                {{#unless loggedIn}}
+                <li><a href="/login">Login</a></li>
+                <li><a href="/register">Register</a></li>
+                {{else}}
+                <li><a href="/logout">Logout</a></li>
+                {{/unless}}
+            </ul>
+            <div class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="products-section">
+            <h2>Our Products</h2>
+            <div class="products-grid">
+                {{#each products}}
+                <div class="product-card">
+                    {{#if imageBase64}}
+                    <img src="data:{{imageType}};base64,{{imageBase64}}" alt="{{name}}" loading="lazy">
+                    {{else}}
+                    <img src="https://via.placeholder.com/400x400" alt="{{name}}" loading="lazy">
+                    {{/if}}
+                    <div class="product-card-content">
+                        <h3>{{name}}</h3>
+                        <p>{{description}}</p>
+                        <p class="price">${{price}}</p>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary);">Stock: {{stock}}</p>
+                    </div>
+                </div>
+                {{/each}}
+            </div>
+        </section>
+    </main>
+
+    {{#unless loggedIn}}
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Component Store. All rights reserved.</p>
+        </div>
+    </footer>
+    {{/unless}}
+
+    <script src="/js/ux-enhancements.js"></script>
+</body>
+</html>

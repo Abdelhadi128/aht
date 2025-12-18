@@ -1,0 +1,44 @@
+<section class="products-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>All Products</h2>
+      <p>Browse our complete collection</p>
+    </div>
+
+    {{#if categories.length}}
+      <div class="category-filter">
+        <a href="/shop" class="category-btn {{#unless selectedCategory}}active{{/unless}}">All</a>
+        {{#each categories}}
+          <a href="/shop?category={{this._id}}" 
+             class="category-btn {{#if (eq this._id ../selectedCategory)}}active{{/if}}">
+            {{this.name}}
+          </a>
+        {{/each}}
+      </div>
+    {{/if}}
+
+    {{#if products.length}}
+      <div class="products-grid">
+        {{#each products}}
+          <a href="/product/{{this._id}}" class="product-card">
+            <img src="/images/{{this.image}}" alt="{{this.name}}" class="product-image">
+            <div class="product-info">
+              <div class="product-category">{{this.category.name}}</div>
+              <h3 class="product-name">{{this.name}}</h3>
+              <p class="product-description">{{truncate this.description 80}}</p>
+              <div class="product-footer">
+                <span class="product-price">{{formatPrice this.price}}</span>
+                <span class="product-stock">{{this.stock}} in stock</span>
+              </div>
+            </div>
+          </a>
+        {{/each}}
+      </div>
+    {{else}}
+      <div class="empty-state">
+        <h3>No Products Found</h3>
+        <p>Try selecting a different category or check back later.</p>
+      </div>
+    {{/if}}
+  </div>
+</section>

@@ -1,0 +1,18 @@
+<div class="card">
+  <h1>Dashboard</h1>
+  <div class="success">Welcome back, {{user.name}}!</div>
+  <div style="display: flex; align-items: center; gap: 20px; margin: 20px 0;">
+    <img src="{{user.image}}" alt="{{user.name}}" style="width: 80px; height: 80px; border-radius: 50%;">
+    <div>
+      <p><strong>Name:</strong> {{user.name}}</p>
+      <p><strong>Email:</strong> {{user.email}}</p>
+      <p><strong>Member since:</strong> {{formatDate user.createdAt}}</p>
+    </div>
+  </div>
+  <br>
+  <div style="display: flex; gap: 10px;">
+    <a href="/products"><button>Manage Products</button></a>
+    <a href="/categories"><button>Manage Categories</button></a>
+    <a href="/auth/logout"><button class="btn-danger">Logout</button></a>
+  </div>
+</div>

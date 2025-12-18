@@ -1,0 +1,46 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>🛍️ ModernStore</h3>
+        <p>Your one-stop shop for quality products. We offer the best selection of electronics, fashion, and home goods.</p>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/shop">Shop</a></li>
+          <li><a href="/about">About Us</a></li>
+          {{#if user}}
+            <li><a href="/auth/logout">Logout</a></li>
+          {{else}}
+            <li><a href="/login">Login</a></li>
+            <li><a href="/register">Sign Up</a></li>
+          {{/if}}
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Categories</h3>
+        <ul class="footer-links">
+          <li><a href="/shop?category=electronics">Electronics</a></li>
+          <li><a href="/shop?category=fashion">Fashion</a></li>
+          <li><a href="/shop?category=accessories">Accessories</a></li>
+          <li><a href="/shop?category=home">Home & Kitchen</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Contact</h3>
+        <p>Email: info@modernstore.com</p>
+        <p>Phone: (123) 456-7890</p>
+        <p>Address: 123 Store St, City, Country</p>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2024 ModernStore. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

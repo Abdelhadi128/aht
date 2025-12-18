@@ -1,0 +1,44 @@
+<div class="card">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h1>Products</h1>
+    <a href="/products/create"><button>Create Product</button></a>
+  </div>
+  
+  {{#if error}}
+    <div class="error">{{error}}</div>
+  {{/if}}
+
+  {{#if products.length}}
+    <table>
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Name</th>
+          <th>Category</th>
+          <th>Price</th>
+          <th>Stock</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each products}}
+          <tr>
+            <td><img src="{{this.image}}" alt="{{this.name}}"></td>
+            <td>{{this.name}}</td>
+            <td>{{this.category.name}}</td>
+            <td>{{formatPrice this.price}}</td>
+            <td>{{this.stock}}</td>
+            <td class="actions">
+              <a href="/products/edit/{{this._id}}"><button>Edit</button></a>
+              <form action="/products/delete/{{this._id}}" method="POST" style="display: inline;">
+                <button type="submit" class="btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+              </form>
+            </td>
+          </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  {{else}}
+    <p>No products found. <a href="/products/create">Create your first product</a></p>
+  {{/if}}
+</div>
